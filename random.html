@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Chaos | SHOURYA.exe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* RANDOM PAGE LAYOUT */
+
+        .chaos-page {
+            width: 100%;
+            min-height: calc(100vh - 80px);
+            box-sizing: border-box;
+            padding: 65px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chaos-tag {
+            color: #d9b8ff;
+            letter-spacing: 5px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chaos-page h1 {
+            font-size: clamp(55px, 10vw, 110px);
+            font-weight: 1000;
+            line-height: 1;
+            margin: 15px 0;
+            background: linear-gradient(
+                90deg,
+                #ff4d6d,
+                #ffd166,
+                #c77dff,
+                #4cc9f0
+            );
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 4s linear infinite;
+        }
+
+        @keyframes rainbow {
+            to { background-position: 300%; }
+        }
+
+        .chaos-subtitle {
+            color: #ccc;
+            font-size: 17px;
+            margin: 15px 0 35px;
+        }
+
+        .chaos-box {
+            width: min(650px, 95%);
+            min-height: 150px;
+            padding: 35px 25px;
+            box-sizing: border-box;
+            border: 1px solid #a66cff;
+            border-radius: 25px;
+            background: rgba(30,15,50,.75);
+            box-shadow:
+                0 0 40px rgba(166,108,255,.2),
+                inset 0 0 25px rgba(166,108,255,.08);
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #randomMessage {
+            font-size: clamp(22px, 4vw, 34px);
+            font-weight: 800;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chaos-button {
+            padding: 23px 45px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg,#ff4d6d,#a855f7);
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow:
+                0 10px 0 #54217a,
+                0 0 35px #a855f7;
+            transition: .25s;
+            animation: crazyPulse 1.5s infinite alternate;
+        }
+
+        .chaos-button:hover {
+            transform: scale(1.12) rotate(-3deg);
+            box-shadow: 0 12px 40px #ff4d6d;
+        }
+
+        .chaos-button:active {
+            transform: translateY(8px) scale(.95);
+            box-shadow: 0 2px 0 #54217a;
+        }
+
+        @keyframes crazyPulse {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.4); }
+        }
+
+        .chaos-count {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .back-chaos {
+            color: white;
+            text-decoration: none;
+            margin-top: 35px;
+            padding: 15px 27px;
+            border: 1px solid #ffffff55;
+            border-radius: 30px;
+            transition: .3s;
+        }
+
+        .back-chaos:hover {
+            background: white;
+            color: #160d24;
+            transform: scale(1.08);
+        }
+
+        .chaos-flash {
+            animation: flash .4s ease;
+        }
+
+        @keyframes flash {
+            50% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        @media(max-width:600px) {
+            .chaos-page {
+                padding: 55px 15px;
+            }
+
+            .chaos-tag {
+                letter-spacing: 2px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- UNIVERSAL NAVIGATION -->
+    <nav class="main-nav">
+
+        <a class="logo" href="index.html">
+            <span>_</span> ARCHIVE
+        </a>
+
+        <span class="nav-mid">CHAOS DEPARTMENT</span>
+
+        <div class="nav-pages">
+            <a href="index.html">HOME</a>
+            <a href="random.html">RANDOM</a>
+            <a href="bakchodi.html">BAKCHODI</a>
+            <a href="fun.html">FUN</a>
+            <a href="memories.html">MEMORIES</a>
+            <a href="message.html">MESSAGE ↗</a>
+        </div>
+
+    </nav>
+
+    <!-- RANDOM CHAOS CONTENT -->
+    <main class="chaos-page">
+
+        <div class="chaos-tag">
+            ⚠️ WARNING: BRAIN NOT REQUIRED ⚠️
+        </div>
+
+        <h1>RANDOM<br>CHAOS.</h1>
+
+        <p class="chaos-subtitle">
+            Shourya, you clicked this page. Now suffer. 😂
+        </p>
+
+        <div class="chaos-box" id="chaosBox">
+            <div id="randomMessage">
+                Ready for some nonsense?
+            </div>
+        </div>
+
+        <button class="chaos-button" id="chaosButton">
+            GENERATE CHAOS 💀
+        </button>
+
+        <div class="chaos-count">
+            CHAOS GENERATED:
+            <span id="chaosCount">0</span>
+        </div>
+
+        <a href="index.html" class="back-chaos">
+            ← ESCAPE THIS MADNESS
+        </a>
+
+    </main>
+
+    <!-- RANDOM MESSAGE ENGINE -->
+    <script>
+        const messages = [
+            "Founder of Bakcoders 👾",
+            "Shourya, please act normal for 5 seconds. Impossible. 💀",
+            "Breaking News: Shourya has officially lost his last brain cell.",
+            "NASA called. They want their missing astronaut back. 🚀",
+            "Your birthday gift? Unlimited bakchodi. 😂",
+            "System Error: Too much Shourya detected.",
+            "Congratulations! You are still single. Probably. 💀",
+            "Your IQ is currently buffering... ⏳",
+            "Plot twist: You are the problem. 😭",
+            "Warning: Your friends need compensation for knowing you.",
+            "Shourya.exe has stopped making sense.",
+            "Aaj ka gyaan: Padhai karle bhai.",
+            "Error 404: Common sense not found.",
+            "Your brain has officially left the group chat.",
+            "Loading personality... Please wait forever.",
+            "Bro is the reason Google has a search history.",
+            "Achievement unlocked: Professional time waster 🏆",
+            "Your motherboard is asking for a refund.",
+            "Even autocorrect cannot fix your decisions.",
+            "Dalla"
+            
+        ];
+
+        let count = 0;
+
+        document.getElementById("chaosButton").addEventListener("click", () => {
+
+            const message = document.getElementById("randomMessage");
+            const box = document.getElementById("chaosBox");
+
+            let next;
+
+            do {
+                next = messages[Math.floor(Math.random() * messages.length)];
+            } while (next === message.textContent);
+
+            message.textContent = next;
+
+            count++;
+
+            document.getElementById("chaosCount").textContent = count;
+
+            box.classList.remove("chaos-flash");
+
+            void box.offsetWidth;
+
+            box.classList.add("chaos-flash");
+        });
+    </script>
+
+    <!-- UNIVERSAL MUSIC PLAYER -->
+    <button class="music" id="musicBtn">
+        ♫
+        <span>PLAY OUR SONG</span>
+
+        <i class="bars">
+            <b></b>
+            <b></b>
+            <b></b>
+        </i>
+    </button>
+
+    <audio
+        id="bgMusic"
+        loop
+        preload="auto"
+        src="assets/Atrangi Yaari FULL VIDEO SONG  WAZIR  Amitabh Bachchan, Farhan Akhtar  T-Series - T-Series.mp3">
+    </audio>
+
+    <!-- UNIVERSAL EFFECTS + MUSIC SYSTEM -->
+    <script src="script.js"></script>
+
+</body>
+</html>

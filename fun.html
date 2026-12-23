@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Zone | SHOURYA.exe</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+.game-page {
+    min-height: 100vh;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.game-tag {
+    color: #c58cff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.game-page h1 {
+    font-size: clamp(50px, 10vw, 105px);
+    font-weight: 1000;
+    line-height: 1;
+    background: linear-gradient(90deg,#ff4d6d,#c58cff,#4cc9f0,#ff4d6d);
+    background-size: 300%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: gameRainbow 4s linear infinite;
+}
+
+@keyframes gameRainbow {
+    to { background-position: 300%; }
+}
+
+.game-intro {
+    color: #aaa;
+    margin-bottom: 55px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.game-card {
+    padding: 30px 22px;
+    border: 1px solid #7546a8;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#21132f,#100b1c);
+    box-shadow: 0 0 25px #8b45b522;
+    transition: .3s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    border-color: #d09aff;
+    box-shadow: 0 0 35px #a855f755;
+}
+
+.game-emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.game-card h2 {
+    color: white;
+    font-size: 23px;
+}
+
+.game-card p {
+    color: #aaa;
+    min-height: 45px;
+    line-height: 1.5;
+}
+
+.game-button {
+    margin: 15px 5px 0;
+    padding: 17px 25px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#ff4d6d,#a855f7);
+    color: white;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 5px 0 #542078;
+}
+
+.game-button:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 0 30px #a855f7;
+}
+
+.game-button:active {
+    transform: scale(.93);
+}
+
+.game-area {
+    display: none;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #a855f7;
+    border-radius: 22px;
+    background: #170d25;
+    box-shadow: 0 0 30px #a855f733;
+}
+
+.game-area.active {
+    display: block;
+    animation: gameAppear .4s ease;
+}
+
+@keyframes gameAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.game-area h2 {
+    color: #d9b8ff;
+}
+
+.game-status {
+    color: white;
+    font-size: 20px;
+    margin: 20px;
+    line-height: 1.5;
+}
+
+.catch-arena {
+    position: relative;
+    height: 260px;
+    background: #0c0815;
+    border: 1px dashed #9c65d5;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#catchTarget {
+    position: absolute;
+    left: 40%;
+    top: 40%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    background: linear-gradient(135deg,#ff4d6d,#a855f7);
+    font-weight: 900;
+    cursor: pointer;
+    transition: .12s;
+}
+
+#clickArena {
+    padding: 30px;
+    border-radius: 15px;
+    background: #0c0815;
+}
+
+.big-click {
+    font-size: 35px;
+    padding: 25px 45px;
+    border: 0;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(135deg,#ff4d6d,#a855f7);
+    cursor: pointer;
+    transition: .15s;
+}
+
+.big-click:active {
+    transform: scale(.9);
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 12px auto;
+    padding: 17px;
+    border: 1px solid #a855f7;
+    border-radius: 12px;
+    color: white;
+    background: #28153a;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.quiz-option:hover {
+    background: #7134a2;
+    transform: scale(1.03);
+}
+
+.quiz-option.correct {
+    background: #176b43;
+    border-color: #43ff9b;
+}
+
+.quiz-option.wrong {
+    background: #8b2635;
+    border-color: #ff667a;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+#quizScore {
+    color: #d9b8ff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.game-back {
+    margin-top: 25px;
+    padding: 13px 22px;
+    border-radius: 25px;
+    border: 1px solid #aaa;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.game-back:hover {
+    background: white;
+    color: #170d25;
+}
+
+@media(max-width:750px) {
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-area {
+        padding: 20px 12px;
+    }
+
+    .game-status {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- UNIVERSAL NAVIGATION -->
+<nav class="main-nav">
+    <a class="logo" href="index.html"><span>_</span> ARCHIVE</a>
+    <span class="nav-mid">CHAOS DEPARTMENT</span>
+
+    <div class="nav-pages">
+        <a href="index.html">HOME</a>
+        <a href="random.html">RANDOM</a>
+        <a href="bakchodi.html">BAKCHODI</a>
+        <a href="fun.html">FUN</a>
+        <a href="memories.html">MEMORIES</a>
+        <a href="message.html">MESSAGE ↗</a>
+    </div>
+</nav>
+
+<main class="game-page">
+
+    <div class="game-tag">🎮 SHOURYA.exe ARCADE 🎮</div>
+
+    <h1>GAME<br>ZONE.</h1>
+
+    <p class="game-intro">
+        Three games. Zero brain cells. Unlimited entertainment.
+    </p>
+
+    <div class="game-grid">
+
+        <div class="game-card">
+            <div class="game-emoji">🏃</div>
+            <h2>Catch Me!</h2>
+            <p>Catch the escaping button before the timer runs out.</p>
+            <button class="game-button" onclick="openGame('catchGame')">
+                PLAY NOW →
+            </button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-emoji">🧠</div>
+            <h2>Brain Test</h2>
+            <p>Answer these ridiculous questions. Good luck, genius.</p>
+            <button class="game-button" onclick="openGame('quizGame')">
+                PLAY NOW →
+            </button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-emoji">⚡</div>
+            <h2>Click Maniac</h2>
+            <p>How fast can your fingers destroy this button?</p>
+            <button class="game-button" onclick="openGame('clickGame')">
+                PLAY NOW →
+            </button>
+        </div>
+
+    </div>
+
+    <!-- CATCH GAME -->
+    <section class="game-area" id="catchGame">
+
+        <h2>🏃 CATCH ME IF YOU CAN</h2>
+
+        <p class="game-status" id="catchStatus">
+            Catch the button 10 times in 15 seconds!
+        </p>
+
+        <div class="catch-arena" id="catchArena">
+            <button id="catchTarget">CATCH ME 😈</button>
+        </div>
+
+        <button class="game-button" id="startCatch">
+            START GAME
+        </button>
+
+        <button class="game-back" onclick="closeGames()">
+            BACK TO ARCADE
+        </button>
+
+    </section>
+
+    <!-- QUIZ GAME -->
+    <section class="game-area" id="quizGame">
+
+        <h2>🧠 SHOURYA BRAIN TEST</h2>
+
+        <p class="game-status" id="quizQuestion">
+            Loading question...
+        </p>
+
+        <div id="quizOptions"></div>
+
+        <p id="quizScore">Score: 0</p>
+
+        <button class="game-button" id="restartQuiz">
+            RESTART QUIZ
+        </button>
+
+        <button class="game-back" onclick="closeGames()">
+            BACK TO ARCADE
+        </button>
+
+    </section>
+
+    <!-- CLICK GAME -->
+    <section class="game-area" id="clickGame">
+
+        <h2>⚡ CLICK MANIAC</h2>
+
+        <p class="game-status" id="clickStatus">
+            Click as many times as possible in 10 seconds!
+        </p>
+
+        <div id="clickArena">
+
+            <h1 id="clickScore">0</h1>
+
+            <button class="big-click" id="clickButton">
+                CLICK!
+            </button>
+
+        </div>
+
+        <button class="game-button" id="startClick">
+            START GAME
+        </button>
+
+        <button class="game-back" onclick="closeGames()">
+            BACK TO ARCADE
+        </button>
+
+    </section>
+
+</main>
+
+<!-- GAME ENGINE -->
+<script>
+
+// NAVIGATION
+
+function openGame(id) {
+    closeGames();
+
+    document.getElementById(id).classList.add("active");
+
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function closeGames() {
+    document.querySelectorAll(".game-area").forEach(g => {
+        g.classList.remove("active");
+    });
+}
+
+
+// CATCH GAME
+
+let catchHits = 0;
+let catchTime = 15;
+let catchTimer = null;
+let catchActive = false;
+
+const catchTarget = document.getElementById("catchTarget");
+const catchArena = document.getElementById("catchArena");
+
+function moveCatchTarget() {
+
+    const maxX = catchArena.clientWidth - catchTarget.offsetWidth;
+    const maxY = catchArena.clientHeight - catchTarget.offsetHeight;
+
+    catchTarget.style.left =
+        Math.random() * Math.max(0, maxX) + "px";
+
+    catchTarget.style.top =
+        Math.random() * Math.max(0, maxY) + "px";
+}
+
+document.getElementById("startCatch").addEventListener("click", () => {
+
+    clearInterval(catchTimer);
+
+    catchHits = 0;
+    catchTime = 15;
+    catchActive = true;
+
+    document.getElementById("catchStatus").textContent =
+        "Time: 15s | Caught: 0/10";
+
+    document.getElementById("startCatch").textContent =
+        "RESTART GAME";
+
+    moveCatchTarget();
+
+    catchTimer = setInterval(() => {
+
+        catchTime--;
+
+        document.getElementById("catchStatus").textContent =
+            `Time: ${catchTime}s | Caught: ${catchHits}/10`;
+
+        if (catchTime <= 0 || catchHits >= 10) {
+
+            clearInterval(catchTimer);
+            catchActive = false;
+
+            document.getElementById("catchStatus").textContent =
+                catchHits >= 10
+                ? "YOU ACTUALLY CAUGHT IT! 🏆"
+                : `TIME UP! You caught ${catchHits}. 😂`;
+        }
+
+    }, 1000);
+
+});
+
+catchTarget.addEventListener("click", () => {
+
+    if (!catchActive) return;
+
+    catchHits++;
+
+    if (catchHits >= 10) {
+
+        clearInterval(catchTimer);
+        catchActive = false;
+
+        document.getElementById("catchStatus").textContent =
+            "YOU ACTUALLY CAUGHT IT! 🏆";
+
+        return;
+    }
+
+    moveCatchTarget();
+
+    document.getElementById("catchStatus").textContent =
+        `Time: ${catchTime}s | Caught: ${catchHits}/10`;
+
+});
+
+
+// BRAIN TEST QUIZ
+
+const questions = [
+
+    {
+        q: "What is Shourya's superpower?",
+        options: [
+            "Sleeping anywhere",
+            "Making everyone laugh",
+            "Eating endlessly",
+            "All of the above"
+        ],
+        answer: 3
+    },
+
+    {
+        q: "What happens when Shourya says 'I'm coming in 5 minutes'?",
+        options: [
+            "He arrives in 5 minutes",
+            "He disappears",
+            "Prepare to wait",
+            "He arrives early"
+        ],
+        answer: 2
+    },
+
+    {
+        q: "What does SHOURYA.exe need?",
+        options: [
+            "A software update",
+            "More RAM",
+            "Common sense",
+            "All three"
+        ],
+        answer: 3
+    },
+
+    {
+        q: "What is the safest thing to do around Shourya?",
+        options: [
+            "Trust him blindly",
+            "Expect the unexpected",
+            "Give him a microphone",
+            "Nothing"
+        ],
+        answer: 1
+    }
+
+];
+
+let quizIndex = 0;
+let quizPoints = 0;
+let quizLocked = false;
+
+function showQuestion() {
+
+    quizLocked = false;
+
+    const q = questions[quizIndex];
+
+    document.getElementById("quizQuestion").textContent =
+        `Question ${quizIndex + 1}/${questions.length}: ${q.q}`;
+
+    const area = document.getElementById("quizOptions");
+
+    area.innerHTML = "";
+
+    q.options.forEach((option, i) => {
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+
+            if (quizLocked) return;
+
+            quizLocked = true;
+
+            if (i === q.answer) {
+
+                quizPoints++;
+
+                button.classList.add("correct");
+
+                button.textContent += " ✓ CORRECT!";
+
+            } else {
+
+                button.classList.add("wrong");
+
+                button.textContent += " ✕ WRONG!";
+
+                const allButtons = area.querySelectorAll("button");
+
+                allButtons[q.answer].classList.add("correct");
+
+                allButtons[q.answer].textContent += " ✓ CORRECT ANSWER";
+
+            }
+
+            area.querySelectorAll("button").forEach(btn => {
+                btn.disabled = true;
+            });
+
+            document.getElementById("quizScore").textContent =
+                `Score: ${quizPoints}/${questions.length}`;
+
+            setTimeout(() => {
+
+                quizIndex++;
+
+                if (quizIndex < questions.length) {
+
+                    showQuestion();
+
+                } else {
+
+                    document.getElementById("quizQuestion").textContent =
+                        quizPoints === questions.length
+                        ? "GENIUS! Wait... are you really Shourya? 🏆"
+                        : `QUIZ FINISHED! ${quizPoints}/${questions.length}. Better luck next time! 😂`;
+
+                    area.innerHTML = "";
+
+                }
+
+            }, 1400);
+
+        });
+
+        area.appendChild(button);
+
+    });
+
+}
+
+function resetQuiz() {
+
+    quizIndex = 0;
+    quizPoints = 0;
+
+    document.getElementById("quizScore").textContent =
+        `Score: 0/${questions.length}`;
+
+    showQuestion();
+
+}
+
+document.getElementById("restartQuiz").addEventListener("click", resetQuiz);
+
+resetQuiz();
+
+
+// CLICK MANIAC
+
+let clickCount = 0;
+let clickTime = 10;
+let clickTimer = null;
+let clickActive = false;
+
+document.getElementById("startClick").addEventListener("click", () => {
+
+    clearInterval(clickTimer);
+
+    clickCount = 0;
+    clickTime = 10;
+    clickActive = true;
+
+    document.getElementById("clickScore").textContent = "0";
+
+    document.getElementById("clickStatus").textContent =
+        "GO GO GO!!!";
+
+    document.getElementById("startClick").textContent =
+        "RESTART GAME";
+
+    clickTimer = setInterval(() => {
+
+        clickTime--;
+
+        document.getElementById("clickStatus").textContent =
+            `TIME LEFT: ${clickTime}s`;
+
+        if (clickTime <= 0) {
+
+            clearInterval(clickTimer);
+
+            clickActive = false;
+
+            document.getElementById("clickStatus").textContent =
+                `GAME OVER! Your score: ${clickCount} clicks! 💥`;
+
+        }
+
+    }, 1000);
+
+});
+
+document.getElementById("clickButton").addEventListener("click", () => {
+
+    if (!clickActive) return;
+
+    clickCount++;
+
+    document.getElementById("clickScore").textContent =
+        clickCount;
+
+});
+
+</script>
+
+<!-- UNIVERSAL MUSIC PLAYER -->
+<button class="music" id="musicBtn">
+    ♫
+    <span>PLAY OUR SONG</span>
+
+    <i class="bars">
+        <b></b>
+        <b></b>
+        <b></b>
+    </i>
+</button>
+
+<audio
+    id="bgMusic"
+    loop
+    preload="auto"
+    src="assets/Atrangi Yaari FULL VIDEO SONG  WAZIR  Amitabh Bachchan, Farhan Akhtar  T-Series - T-Series.mp3">
+</audio>
+
+<!-- LOAD UNIVERSAL SCRIPT ONLY ONCE -->
+<script src="script.js"></script>
+
+</body>
+</html>

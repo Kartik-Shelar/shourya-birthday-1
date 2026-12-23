@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories | SHOURYA.exe</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="memories.css">
+</head>
+
+<body>
+
+    <nav class="main-nav">
+        <a class="logo" href="index.html">
+            <span>_</span> ARCHIVE
+        </a>
+
+        <span class="nav-mid">IIIT SURAT · SEMESTER 01</span>
+
+        <div class="nav-pages">
+            <a href="random.html">RANDOM</a>
+            <a href="bakchodi.html">BAKCHODI</a>
+            <a href="fun.html">FUN</a>
+            <a href="memories.html">MEMORIES</a>
+            <a href="message.html">MESSAGE ↗</a>
+        </div>
+    </nav>
+
+    <main class="memories-page">
+
+        <header class="memories-header">
+            <p class="archive-tag">[ CLASSIFIED FRIENDSHIP RECORDS ]</p>
+
+            <h1>
+                THE CHAOS<br>
+                <span>ARCHIVE.</span>
+            </h1>
+
+            <p class="archive-subtitle">
+                0% Normality. 100% Unforgettable.
+            </p>
+
+            <div class="archive-counter">
+                <span>🎞️</span>
+                MEMORIES LOADED:
+                <span id="media-count">0</span>
+            </div>
+        </header>
+
+        <!-- CINEMATIC MOVIE STRIP -->
+
+        <section class="film-section">
+
+            <div class="film-heading">
+                <div>
+                    <p class="film-label">THE ORIGINAL FOOTAGE</p>
+                    <h2>OUR STORY. FRAME BY FRAME.</h2>
+                </div>
+
+                <span class="film-total">0 FRAMES</span>
+            </div>
+
+            <p class="film-instruction">
+                ← SCROLL SIDEWAYS TO EXPLORE THE MEMORIES →
+            </p>
+
+            <div class="film-outer">
+
+                <div class="film-strip" id="media-gallery">
+
+                    <!-- Memories will be loaded by memories.js -->
+
+                </div>
+
+            </div>
+
+            <div class="film-bottom">
+                <span>SHOURYA.exe / MEMORY ARCHIVE</span>
+                <span>PLAY. PAUSE. REMEMBER.</span>
+            </div>
+
+        </section>
+
+        <footer class="memories-footer">
+            <h2>AND THE CHAOS CONTINUES...</h2>
+            <p>Some moments deserve more than just a camera roll.</p>
+        </footer>
+
+    </main>
+
+    <!-- PHOTO / VIDEO VIEWER -->
+
+    <div class="media-viewer" id="media-viewer">
+
+        <button class="close-viewer" id="close-viewer">✕</button>
+
+        <div id="viewer-content"></div>
+
+    </div>
+
+    <!-- CONTINUOUS BIRTHDAY MUSIC -->
+
+    <button class="music" id="musicBtn" type="button">
+
+    ♫
+
+    <span>PLAY OUR SONG</span>
+
+    <i class="bars">
+        <b></b>
+        <b></b>
+        <b></b>
+    </i>
+
+</button>
+
+
+<audio
+    id="bgMusic"
+    loop
+    preload="auto"
+    src="assets/Atrangi Yaari FULL VIDEO SONG  WAZIR  Amitabh Bachchan, Farhan Akhtar  T-Series - T-Series.mp3">
+</audio>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="memories.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

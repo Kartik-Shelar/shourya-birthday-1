@@ -1,0 +1,462 @@
+
+/* =====================================
+   SHOURYA.exe — CINEMATIC MEMORY STRIP
+===================================== */
+
+.memories-page {
+    min-height: 100vh;
+    padding: 65px 0 50px;
+    overflow: hidden;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.memories-header {
+    text-align: center;
+    padding: 45px 20px 70px;
+}
+
+.archive-tag {
+    color: #d6a85c;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.memories-header h1 {
+    color: #fff;
+    font-size: clamp(55px, 9vw, 115px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -5px;
+    margin: 25px 0;
+}
+
+.memories-header h1 span {
+    color: #d6a85c;
+}
+
+.archive-subtitle {
+    color: #aaa;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.archive-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 12px 22px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #ccc;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#media-count {
+    color: #d6a85c;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+/* =====================================
+   FILM SECTION
+===================================== */
+
+.film-section {
+    width: 100%;
+    padding: 30px 0 45px;
+    margin-top: 10px;
+}
+
+.film-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px 25px;
+}
+
+.film-label {
+    color: #d6a85c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.film-heading h2 {
+    color: #fff;
+    font-size: clamp(20px, 3vw, 32px);
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.film-total {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.film-instruction {
+    color: #888;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   FILM OUTER FRAME
+===================================== */
+
+.film-outer {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 25px 0 35px;
+    scrollbar-width: thin;
+    scrollbar-color: #d6a85c #181818;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.film-outer::-webkit-scrollbar {
+    height: 7px;
+}
+
+.film-outer::-webkit-scrollbar-track {
+    background: #181818;
+}
+
+.film-outer::-webkit-scrollbar-thumb {
+    background: #d6a85c;
+    border-radius: 10px;
+}
+
+/* =====================================
+   THE ACTUAL FILM STRIP
+===================================== */
+
+.film-strip {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    min-width: 100%;
+    gap: 0;
+    padding: 13px 30px;
+    background: linear-gradient(
+        180deg,
+        #111 0%,
+        #292929 12%,
+        #171717 50%,
+        #292929 88%,
+        #111 100%
+    );
+    border-top: 3px solid #555;
+    border-bottom: 3px solid #555;
+    position: relative;
+}
+
+/* =====================================
+   INDIVIDUAL FILM FRAME
+===================================== */
+
+.memory-frame {
+    width: 280px;
+    min-width: 280px;
+    height: 205px;
+    padding: 15px 10px 10px;
+    position: relative;
+    border-right: 2px solid #555;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.memory-frame:first-child {
+    border-left: 2px solid #555;
+}
+
+.memory-frame:hover {
+    transform: scale(1.06);
+    background: #343434;
+    z-index: 5;
+}
+
+/* FILM HOLES */
+
+.memory-frame::before,
+.memory-frame::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 9px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 5px,
+        #080808 5px,
+        #080808 16px,
+        transparent 16px,
+        transparent 22px
+    );
+}
+
+.memory-frame::before {
+    top: 0;
+}
+
+.memory-frame::after {
+    bottom: 0;
+}
+
+/* =====================================
+   MEDIA PREVIEW
+===================================== */
+
+.memory-preview {
+    position: relative;
+    width: 100%;
+    height: 145px;
+    overflow: hidden;
+    background: #080808;
+    border: 1px solid #555;
+}
+
+.memory-preview img,
+.memory-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.memory-frame:hover .memory-preview img,
+.memory-frame:hover .memory-preview video {
+    transform: scale(1.1);
+}
+
+/* =====================================
+   VIDEO PLAY BUTTON
+===================================== */
+
+.memory-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    font-size: 20px;
+    transition: 0.3s ease;
+}
+
+.memory-frame:hover .memory-play {
+    background: #d6a85c;
+    color: #080808;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* =====================================
+   FRAME NUMBER / CAPTION
+===================================== */
+
+.memory-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ccc;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding-top: 5px;
+}
+
+.memory-number {
+    color: #d6a85c;
+    font-weight: 900;
+}
+
+.memory-type {
+    color: #777;
+}
+
+/* =====================================
+   FILM FOOTER
+===================================== */
+
+.film-bottom {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   PHOTO / VIDEO VIEWER
+===================================== */
+
+.media-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.96);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.media-viewer.active {
+    display: flex;
+}
+
+#viewer-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#viewer-content img,
+#viewer-content video {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background: transparent;
+    border: 1px solid #777;
+    color: white;
+    font-size: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.close-viewer:hover {
+    background: #d6a85c;
+    color: black;
+    transform: rotate(90deg);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.memories-footer {
+    text-align: center;
+    padding: 100px 20px 60px;
+}
+
+.memories-footer h2 {
+    color: #d6a85c;
+    font-size: clamp(25px, 5vw, 48px);
+    letter-spacing: 2px;
+}
+
+.memories-footer p {
+    color: #888;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .memories-page {
+        padding-top: 35px;
+    }
+
+    .memories-header {
+        padding: 35px 15px 50px;
+    }
+
+    .memories-header h1 {
+        letter-spacing: -2px;
+    }
+
+    .film-heading {
+        padding: 0 18px 20px;
+        gap: 15px;
+    }
+
+    .film-heading h2 {
+        font-size: 19px;
+    }
+
+    .film-total {
+        font-size: 9px;
+    }
+
+    .film-instruction {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .memory-frame {
+        width: 235px;
+        min-width: 235px;
+        height: 185px;
+    }
+
+    .memory-preview {
+        height: 125px;
+    }
+
+    .film-bottom {
+        padding: 0 18px;
+        font-size: 8px;
+    }
+
+    .memories-footer {
+        padding-top: 70px;
+    }
+
+    .media-viewer {
+        padding: 15px;
+    }
+
+    #viewer-content img,
+    #viewer-content video {
+        max-width: 95vw;
+        max-height: 75vh;
+    }
+
+    .close-viewer {
+        top: 15px;
+        right: 15px;
+    }
+}
